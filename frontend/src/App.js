@@ -5,7 +5,7 @@ import Grid from "./components/Grid";
 import { useEffect, useState } from "react";
 import { toast, ToastContainer } from 'react-toastify';
 import "react-toastify/dist/ReactToastify.css";
-import axios from "axios";
+import api from "./services/api";
 import logo from './assets/logo.png';
 
 const Container = styled.div`
@@ -33,7 +33,7 @@ function App() {
 
   const getProducts = async () => {
     try {
-      const res = await axios.get("http://localhost:3000/listar");
+      const res = await api.get("/listar");
       setProducts(res.data.resposta.sort((a, b) => (a.nome > b.nome ? 1 : -1))); 
       console.log(res.data)
     } catch (error) {

@@ -1,5 +1,5 @@
 import React from "react";
-import axios from "axios";
+import api from "../services/api";
 import styled from "styled-components";
 import { FaTrash, FaEdit } from "react-icons/fa";
 import { toast } from "react-toastify";
@@ -52,8 +52,8 @@ const Grid = ({ products, setProducts, setOnEdit }) => {
     };
 
     const handleDelete = async (id) => {
-        await axios
-        .delete("http://localhost:3000/deletar/" + id)
+        await api
+        .delete("/deletar/" + id)
         .then(({ data }) => {
             const newArray = products.filter((product) => product.id !== id);
 

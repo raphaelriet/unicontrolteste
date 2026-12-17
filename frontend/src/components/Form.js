@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../services/api";
 import React, { useEffect, useRef } from "react";
 import styled from "styled-components";
 import { toast } from "react-toastify"
@@ -74,8 +74,8 @@ const Form = ({ getProducts, onEdit, setOnEdit }) => {
 
         if (onEdit) {
             console.log(product)
-            await axios
-            .put("http://localhost:3000/editar/" + onEdit.id, {
+            await api
+            .put("/editar/" + onEdit.id, {
                 nome: product.nome.value,
                 quantidade: product.quantidade.value,
                 valor: product.valor.value,
@@ -83,8 +83,8 @@ const Form = ({ getProducts, onEdit, setOnEdit }) => {
             .then(({ data }) => toast.success(data.mensagem))
             .catch(({ data }) => toast.error(data.mensagem));
         } else {
-            await axios
-            .post("http://localhost:3000/cadastro/", {
+            await api
+            .post("/cadastro", {
                 nome: product.nome.value,
                 quantidade: product.quantidade.value,
                 valor: product.valor.value,
